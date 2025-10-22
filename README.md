@@ -1,56 +1,68 @@
-# Welcome to your Lovable project
+# Bungoma Loan Craft
 
-## Project info
+Modern React + Vite app for loan applications, with Supabase auth and admin analytics.
 
-**URL**: https://lovable.dev/projects/91b35df2-41ac-46f3-b990-fa358736370b
+## Use your preferred IDE
 
-## How can I edit this code?
+If you want to work locally using your own IDE, you can clone this repo and push changes.
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/91b35df2-41ac-46f3-b990-fa358736370b) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+The only requirement is having Node.js & npm installed – [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 Follow these steps:
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# Step 1: Clone the repository using your Git URL
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
+# Step 2: Navigate to the project directory
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
+# Step 3: Install dependencies
 npm i
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Step 4: Start the development server (auto-reload + fast HMR)
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Initialize Git and push to GitHub (first time)
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+# From the project root
+git init
+git add .
+git commit -m "Initial commit"
 
-**Use GitHub Codespaces**
+# Create a new repo on GitHub, then set it as the origin
+git remote add origin https://github.com/<your-username>/<your-repo>.git
+git branch -M main
+git push -u origin main
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Edit a file directly in GitHub
 
-## What technologies are used for this project?
+- Navigate to the desired file(s)
+- Click the pencil icon (Edit)
+- Make your changes and commit
+
+## Use GitHub Codespaces
+
+- Open your repository on GitHub
+- Click the green "Code" button → Codespaces tab
+- Click "New codespace"
+- Edit files in-browser, then commit and push
+
+## Environment variables (Vite)
+
+Create a `.env.local` (or `.env`) file in the project root with your Supabase keys:
+
+```env
+VITE_SUPABASE_URL=<your_supabase_project_url>
+VITE_SUPABASE_PUBLISHABLE_KEY=<your_supabase_anon_key>
+```
+
+Restart the dev server after changing env values.
+
+## What technologies are used?
 
 This project is built with:
 
@@ -60,14 +72,63 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
-## How can I deploy this project?
+## Deployment options
 
-Simply open [Lovable](https://lovable.dev/projects/91b35df2-41ac-46f3-b990-fa358736370b) and click on Share -> Publish.
+### 1) GitHub Pages (static hosting)
 
-## Can I connect a custom domain to my Lovable project?
+This app is a SPA built with Vite and can be deployed to GitHub Pages using the `gh-pages` package.
 
-Yes, you can!
+```sh
+npm i -D gh-pages
+```
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Add these scripts to `package.json`:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```json
+{
+  "scripts": {
+    "build": "vite build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  }
+}
+```
+
+If deploying to `https://<user>.github.io/<repo>`, set Vite base path in `vite.config.ts`:
+
+```ts
+// vite.config.ts
+export default {
+  base: '/<repo>/',
+};
+```
+
+Then deploy:
+
+```sh
+npm run deploy
+```
+
+Enable Pages in GitHub: Settings → Pages → Source: `gh-pages` branch.
+
+### 2) Vercel (recommended for DX)
+
+- Go to https://vercel.com, import your GitHub repo
+- Framework preset: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+
+### 3) Netlify
+
+- Import your GitHub repo in Netlify
+- Build command: `npm run build`
+- Publish directory: `dist`
+
+## Custom domain
+
+- GitHub Pages: Settings → Pages → Custom domain
+- Vercel/Netlify: Add domain in project settings and follow DNS prompts
+
+---
+
+If you need help setting up Git, Pages, or Vercel for this repo, open an issue or ping me and I’ll wire it up fast.
